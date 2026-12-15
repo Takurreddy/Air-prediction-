@@ -159,7 +159,7 @@ export default function Prediction() {
       loadStationsForCity(city, true);
     }
     init();
-  }, [loadStationsForCity]);
+  }, [loadStationsForCity, city]);
 
   // Handle city selection
   const handleCityChange = (newCityName) => {

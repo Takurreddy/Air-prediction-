@@ -108,7 +108,6 @@ const resources = {
         predictCleaner: "Predict Cleaner Journeys",
         beforeTravel: "Before You Travel",
         heroSub: "Know tomorrow's air quality today. AirAware combines AI, environmental intelligence, and route optimization to help you make healthier travel decisions.",
-        getStarted: "Get Started",
         exploreProduct: "Explore Product",
         rollingForecast: "Rolling AI Forecast",
         lstmError: "LSTM Error Margin",
@@ -258,7 +257,7 @@ const resources = {
         predictCleaner: "स्वच्छ यात्राओं की भविष्यवाणी करें",
         beforeTravel: "यात्रा करने से पहले",
         heroSub: "आज ही कल की वायु गुणवत्ता जानें। एयरअवेयर एआई, पर्यावरण इंटेलिजेंस और रूट ऑप्टिमाइज़ेशन को जोड़कर आपको स्वस्थ यात्रा निर्णय लेने में मदद करता है।",
-        getStarted: "शुरू करें",
+        
         exploreProduct: "उत्पाद देखें",
         rollingForecast: "रोलिंग एआई पूर्वानुमान",
         lstmError: "LSTM त्रुटि मार्जिन",

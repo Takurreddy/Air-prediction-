@@ -99,9 +99,6 @@ function findClosestCity(lat, lng, cities) {
   return closest;
 }
 
-/* ── Map bounds for India ── */
-const INDIA_BOUNDS = [[6.5, 68], [37, 97.5]];
-
 const SearchIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
     <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
@@ -413,7 +410,7 @@ export default function Dashboard() {
   const [loading, setLoading]               = useState(false);
   const [mapTab, setMapTab]                 = useState("iq");
   const [showPopup, setShowPopup]           = useState(true);
-  const [availableCities, setAvailableCities] = useState([]);
+  const [, setAvailableCities] = useState([]);
   const [favorites, setFavorites]           = useState(getFavorites());
   const [searchHistory]                     = useState(getSearchHistory());
   const [showFavModal, setShowFavModal]     = useState(false);
@@ -713,6 +710,46 @@ export default function Dashboard() {
                 </div>
               </div>
             </div>
+
+            {/* Health advisory + data freshness (Spec 001) */}
+            {station?.advisory ? (
+              <div style={{
+                padding: "12px 16px", marginBottom: 16,
+                background: "rgba(255,255,255,.03)",
+                border: "1px solid var(--glass-border)",
+                borderRadius: "var(--radius)", backdropFilter: "blur(8px)",
+              }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                  <strong style={{ fontSize: 14, color: "var(--text-main)" }}>
+                    {station.advisory.headline}
+                  </strong>
+                  <span className="aqi-badge" style={{ fontSize: 9, padding: "2px 6px" }}>
+                    {station.advisory.band.toUpperCase()}
+                  </span>
+                  {station.is_stale && (
+                    <span className="aqi-badge" style={{ fontSize: 9, padding: "2px 6px", color: "#f59e0b", borderColor: "#f59e0b" }}>
+                      STALE DATA
+                    </span>
+                  )}
+                </div>
+                <p style={{ fontSize: 13, color: "var(--text-muted)", margin: "8px 0 0" }}>
+                  {station.advisory.guidance}
+                </p>
+                {(station.measured_at || station.source) && (
+                  <div style={{ fontSize: 11, color: "var(--text-muted)", marginTop: 8 }}>
+                    {station.measured_at && (
+                      <>Measured {new Date(station.measured_at).toLocaleString()}</>
+                    )}
+                    {station.measured_at && station.source && " · "}
+                    {station.source && <>Source: {station.source}</>}
+                  </div>
+                )}
+              </div>
+            ) : station ? (
+              <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 16 }}>
+                Health advisory unavailable — no live AQI reading for this station.
+              </div>
+            ) : null}
 
             {/* Average AQI & Air Safety Score */}
             <div style={{ 

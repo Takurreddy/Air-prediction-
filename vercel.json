@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","buildCommand":"cd AQI-Project/frontend && npm run build","framework":"create-react-app","installCommand":"cd AQI-Project/frontend && npm ci --legacy-peer-deps","outputDirectory":"AQI-Project/frontend/build","rewrites":[{"destination":"/index.html","source":"/(.*)"}]}
