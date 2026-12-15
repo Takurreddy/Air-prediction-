@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
 
 function aqiColor(v) {
   if (v == null) return "#64748b";
@@ -99,7 +98,6 @@ function ForecastChart({ points, peakIdx, hoveredIdx, onHover, onLeave }) {
 }
 
 export default function ForecastPanel({ city, prediction, forecastPoints, peakIdx }) {
-  const { t } = useTranslation();
   const [hoveredIdx, setHoveredIdx] = useState(null);
 
   // Axis labels every 4 hours: 0h, 4h, 8h, 12h, 16h, 20h, 24h

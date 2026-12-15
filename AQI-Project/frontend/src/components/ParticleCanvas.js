@@ -15,7 +15,6 @@ const ParticleCanvas = () => {
     // Config based on theme
     const isDark = theme === 'dark';
     const particleColor = isDark ? 'rgba(99, 102, 241, 0.4)' : 'rgba(99, 102, 241, 0.2)';
-    const lineColor = isDark ? 'rgba(99, 102, 241, 0.15)' : 'rgba(99, 102, 241, 0.1)';
     
     const resize = () => {
       canvas.width = window.innerWidth;

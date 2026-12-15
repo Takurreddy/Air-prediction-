@@ -99,9 +99,6 @@ function findClosestCity(lat, lng, cities) {
   return closest;
 }
 
-/* ── Map bounds for India ── */
-const INDIA_BOUNDS = [[6.5, 68], [37, 97.5]];
-
 const SearchIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
     <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
@@ -413,7 +410,7 @@ export default function Dashboard() {
   const [loading, setLoading]               = useState(false);
   const [mapTab, setMapTab]                 = useState("iq");
   const [showPopup, setShowPopup]           = useState(true);
-  const [availableCities, setAvailableCities] = useState([]);
+  const [, setAvailableCities] = useState([]);
   const [favorites, setFavorites]           = useState(getFavorites());
   const [searchHistory]                     = useState(getSearchHistory());
   const [showFavModal, setShowFavModal]     = useState(false);

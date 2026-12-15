@@ -301,12 +301,6 @@ export default function RoutePlanner() {
     );
   };
 
-  function clearAll() {
-    setStart(null); setDest(null); setStartCityName(""); setDestCityName("");
-    setResult(null); setRouteError(""); setIsNavigating(false); setNavIndex(0);
-    setSpeed(1); setSelectedRouteIdx(0);
-  }
-
   function resetNavigation() {
     setNavIndex(0);
     setIsNavigating(false);
@@ -341,12 +335,6 @@ export default function RoutePlanner() {
   const currentNavPos = smoothPath[navIndex] || null;
   const nextNavPos    = smoothPath[navIndex + 1] || currentNavPos;
   const vehicleAngle  = calculateBearing(currentNavPos, nextNavPos);
-  const navProgressPct = smoothPath.length > 0 ? Math.round((navIndex / (smoothPath.length - 1)) * 100) : 0;
-
-  const currentExposureAqi = currentNavPos
-    ? Math.round(55 + Math.sin(navIndex * 0.08) * 45 + (selectedRouteIdx === 0 ? 35 : 10))
-    : null;
-
   const googleMapsUrl = start && dest
     ? `https://www.google.com/maps/dir/${start.lat},${start.lng}/${dest.lat},${dest.lng}`
     : null;
