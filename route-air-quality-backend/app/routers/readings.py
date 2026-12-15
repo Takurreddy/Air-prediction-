@@ -6,6 +6,7 @@ from app.models.user import User
 from app.database.postgres import get_db
 from app.schemas.reading import AirQualityOut, ReadingOut, AlertCreate, AlertOut
 from app.services.auth_service import get_current_user
+from app.services.advisory_service import advisory_for_aqi, freshness_fields
 from app.services.ml_interface import categorize_aqi
 from sqlalchemy.orm import Session
 
@@ -46,6 +47,13 @@ def get_air_quality(
     for entry in stations.values():
         aqi = entry.get("aqi")
         entry["category"] = categorize_aqi(float(aqi)) if aqi is not None else None
+        # Health advisory (None when no AQI — FR-004) + freshness (FR-002).
+        advisory = advisory_for_aqi(aqi)
+        entry["advisory"] = advisory.to_dict() if advisory else None
+        entry.update(freshness_fields(
+            entry.get("timestamp"),
+            source="station reading (InfluxDB air_quality)",
+        ))
         result.append(AirQualityOut(**entry))
     return result
 

@@ -75,4 +75,7 @@ def predict(payload: PredictRequest):
         predicted_aqi=result["predicted_aqi"],
         category=result["category"],
         model_version=result["model_version"],
+        # Forecast labelling (FR-003): modelled, not measured.
+        is_forecast=True,
+        model=f"LSTM ({result['model_version']})",
     )

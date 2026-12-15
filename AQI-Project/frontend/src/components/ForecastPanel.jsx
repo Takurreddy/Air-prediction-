@@ -123,7 +123,15 @@ export default function ForecastPanel({ city, prediction, forecastPoints, peakId
 
       <div style={{ display: "flex", alignItems: "baseline", gap: 14, margin: "8px 0 12px" }}>
         <div>
-          <span style={{ fontSize: 12, color: "var(--text-muted)", display: "block" }}>Predicted Next 6h Average</span>
+          <span style={{ fontSize: 12, color: "var(--text-muted)", display: "block" }}>
+            Predicted Next 6h Average{" "}
+            <span className="aqi-badge" style={{ fontSize: 9, padding: "2px 6px", marginLeft: 4 }}>
+              FORECAST — MODELLED, NOT MEASURED
+            </span>
+            {prediction?.model && (
+              <span style={{ marginLeft: 6 }}>{prediction.model}</span>
+            )}
+          </span>
           <span className="forecast-aqi-now__val" style={{ color: aqiColor(currentAqi), fontSize: 32, fontWeight: 800 }}>
             {Math.round(currentAqi)}
           </span>

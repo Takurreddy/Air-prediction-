@@ -62,3 +62,6 @@ class PredictionOut(BaseModel):
     predicted_aqi: float
     category:      str
     model_version: str
+    # Forecast labelling (FR-003): modelled values are never measurements.
+    is_forecast:   bool = True
+    model:         str | None = None

@@ -20,6 +20,7 @@ The project also explores time-series forecasting for air-quality trends using a
 - **Pollution alerts:** Configure AQI thresholds and receive notifications through the supported notification setup.
 - **User accounts:** Authentication and saved user preferences.
 - **AQI forecasting:** An LSTM-based time-series forecasting component for exploring future air-quality trends.
+- **Health advisory & data freshness:** Plain-language CPCB-band health guidance beside each AQI reading, with measurement time, source, stale-data labelling (readings older than one hour), and forecast values clearly marked as modelled rather than measured. No advisory is shown when no reading exists.
 
 ## How it works
 
